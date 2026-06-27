@@ -1,0 +1,322 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0e0f13;
+  --card: #15161c;
+  --surface: #1c1d26;
+  --border: #252632;
+  --muted: #44455a;
+  --subtle: #6c6d88;
+  --body: #a9aac4;
+  --heading: #eeeef5;
+  --accent: #5de4a0; /* mint green — money, receipts */
+  --accent-d: #3ab87c;
+  --danger: #e05b5b;
+  --font-head: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --radius: 10px;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--body);
+  padding: 2rem 1rem;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Card Header ── */
+.card-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.6rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(93, 228, 160, 0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.card-header h1 {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: -0.01em;
+}
+
+.card-header p {
+  font-size: 0.78rem;
+  color: var(--subtle);
+  margin-top: 0.1rem;
+}
+
+/* ── Card Body ── */
+.card-body {
+  padding: 1.8rem 2rem;
+}
+
+/* ── Form Group ── */
+.form-group {
+  margin-bottom: 1.4rem;
+}
+
+label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 0.55rem;
+}
+
+label .hint {
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ── Input ── */
+.input-wrap {
+  position: relative;
+}
+
+.input-prefix {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--subtle);
+  pointer-events: none;
+}
+
+input[type="number"],
+input[type="text"] {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--heading);
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0.8rem 1rem 0.8rem 2.2rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(93, 228, 160, 0.1);
+}
+
+input.error.error-msg {
+  border-color: var(--danger);
+}
+
+.error-msg {
+  font-size: 0.72rem;
+  color: var(--danger);
+  margin-top: 0.4rem;
+  display: none;
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+/* ── Tip Buttons ── */
+.tip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.tip-btn{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--body);
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 0.2rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+}
+
+.tip-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tip-btn.active, #custom-btn.active {
+  background: rgba(93, 228, 160, 0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#custom-btn {
+/* background: var(--accent-d); */
+}
+
+/* custom tip row */
+.custom-tip-wrap {
+  display: block;
+  position: relative;
+  margin-top: 0;
+}
+
+.custom-tip-wrap .input-prefix {
+  color: var(--muted);
+}
+
+#custom-tip {
+  font-size: 1rem;
+  padding-left: 2rem;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.2rem 0;
+}
+
+/* ── Results ── */
+.result-display {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1.6rem;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-label {
+  font-size: 0.8rem;
+  color: var(--subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 500;
+}
+
+.result-label small {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+.result-output {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--heading);
+  letter-spacing: -0.02em;
+}
+
+.result-output.total{
+  font-size: 1.9rem;
+  color: var(--accent);
+}
+
+/* ── Reset Button ── */
+#reset-button, #calculate-tip-button{
+  display: block;
+  width: 100%;
+  margin-top: 1.4rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--subtle);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#reset-button:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+#calculate-tip-button:hover {
+  border-color: var(--accent-d);
+  color: var(--accent-d);
+}
+
+/* ── Responsive ── */
+@media (max-width: 440px) {
+  .card-body {
+    padding: 1.4rem 1.2rem;
+  }
+  .tip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

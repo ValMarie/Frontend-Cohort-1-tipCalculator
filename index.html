@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ValMarie Tip Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main>
+      <article class="card">
+        <header class="card-header">
+          <div>
+            <h1>Tip Calculator</h1>
+            <small
+              ><p>Calculate your tip amount and total bill with ease.</p></small
+            >
+          </div>
+        </header>
+
+        <!-- Card Body -->
+        <section class="card-body">
+          <!-- Bill Amount -->
+          <div class="form-group">
+             <div class="input-wrapper">
+            <label for="bill-amount">Bill Amount:</label>
+           
+              <span class="input-prefix"></span>
+              <input
+                type="number"
+                id="bill-amount"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+                required
+              />
+            </div>
+            <p class="error-msg" id="bill-error">
+              Please enter a valid bill amount.
+            </p>
+          </div>
+
+          <!-- Tip Percentage -->
+          <div class="form-group">
+            <label for="tip-percentage">
+              Tip Percentage:
+              <!-- <span class="input-prefix">%</span> -->
+            </label>
+            <div class="tip-btn-grid">
+              <button type="button" class="tip-btn" data-tip="5">5%</button>
+              <button type="button" class="tip-btn" data-tip="10">10%</button>
+              <button type="button" class="tip-btn active" data-tip="15">
+                15%
+              </button>
+              <button type="button" class="tip-btn" data-tip="20">20%</button>
+              <button type="button" class="tip-btn" data-tip="30">30%</button>
+              <button type="button" class="tip-btn" id="custom-btn">
+                Custom
+              </button>
+            </div>
+
+            <!-- Custom Tip Percentage -->
+            <div class="custom-tip-wrap hidden">
+              <label for="custom-tip-percentage">
+                
+              </label>
+              <span class="input-prefix">%</span>
+              <input
+                type="number"
+                id="custom-tip-percentage"
+                placeholder="Custom Tip"
+                min="0"
+                step="1"
+                
+              />
+            </div>
+          </div>
+
+          <!-- Customer Count -->
+          <div class="form-group">
+            <label for="customerCount">Number of Customers: </label>
+            <input type="number" id="customerCount" placeholder="1" min="1" />
+            <p class="error-msg" id="customer-error">
+              Must not be less than 1 customer.
+            </p>
+          </div>
+
+          <!-- Divider -->
+          <hr class="divider" />
+        </section>
+
+        <!-- Result Display -->
+        <section class="result-display">
+          <div class="result-row">
+            <div class="result-label">
+              Bill Amount:
+              <small>per person</small>
+            </div>
+            <output class="result-output" id="bill-per-person">0.00</output>
+          </div>
+          <div class="result-row">
+            <div class="result-label">
+              Tip Amount:
+              <small>per person</small>
+            </div>
+            <output class="result-output" id="tip-per-person">0.00</output>
+          </div>
+          <div class="result-row">
+            <div class="result-label">
+              Total Amount:
+              <small>per person</small>
+            </div>
+
+            <output class="result-output total" id="total-per-person">0.00</output>
+          </div>
+        </section>
+
+        <!-- Calculate-Tip Button -->
+        <section>
+          <button type="button" id="calculate-tip-button">Calculate Tip</button>
+          <!-- Reset Button -->
+          <button type="button" id="reset-button">Reset</button>
+        </section>
+      </article>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
